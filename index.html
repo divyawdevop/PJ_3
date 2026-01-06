@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumberPlay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="content">
+        <h1>Lets play a game!!</h1>
+        <button onclick="go()">Go!!</button>
+    </div>
+    <div id="overlay"></div>
+    <div id="gamebox">
+        <input type="text" placeholder="Guess a number from 1 to 10" id="guessnumber">
+        <button onclick="check()">Check</button>
+        <p id="result">You are Right/Wrong</p>
+        <p id="score">Score:10</p>
+    </div>
+
+    
+
+    <script>
+        var guessnumber = document.getElementById("guessnumber")
+        var result = document.getElementById("result")
+        var score = document.getElementById("score")
+        var randomnumber = Math.floor(Math.random()*10)+1
+
+        var totalScore = 10
+        
+        function check(){
+            var enternumber = guessnumber.value
+            if(randomnumber == enternumber){
+                result.textContent = "Right"
+                alert("yehh!! You Won")
+            }
+            else{
+               result.textContent = "Wrong"
+               totalScore = totalScore-1
+               score.textContent = "Score:"+totalScore
+            }
+        }
+
+        var overlay = document.getElementById("overlay")
+        var gamebox = document.getElementById("gamebox")
+        var content = document.getElementById("content")
+
+        function go(){
+            gamebox.style.display="block"
+            content.style.display="none"
+        }
+
+    </script>
+</body>
+</html>
